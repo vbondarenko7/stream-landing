@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выездная съёмка подкастов в Москве — готовый выпуск под ключ, фиксированная смета</title>
+<meta name="description" content="Приезжаю к вам в офис с камерами, микрофонами и светом. Снимаю подкаст, монтирую, отдаю готовый выпуск. Смета фиксируется до съёмки и не растёт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101114; --bg2:#17181d; --card:#1d1f26; --line:#2a2d36;
+    --text:#eceef2; --muted:#9aa0ad; --accent:#ffb43a; --accent-text:#161205;
+    --radius:14px; --max:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Golos Text',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h1{font-size:clamp(30px,4.6vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(24px,3.2vw,36px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-bottom:28px}
+  p{color:var(--muted)}
+  strong{color:var(--text)}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:600;font-size:17px;
+    padding:16px 30px;border-radius:12px;text-decoration:none;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,180,58,.25)}
+  .btn-ghost{display:inline-block;color:var(--text);text-decoration:none;font-weight:500;padding:16px 10px}
+  .btn-ghost:hover{color:var(--accent)}
+  .ph{background:repeating-linear-gradient(45deg,var(--card),var(--card) 12px,var(--bg2) 12px,var(--bg2) 24px);
+    border:1px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:14px;text-align:center;padding:18px}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:50;background:rgba(16,17,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-weight:800;font-size:17px;color:var(--text);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .bar-right{display:flex;align-items:center;gap:18px;font-size:15px}
+  .bar-right a{color:var(--muted);text-decoration:none}
+  .bar-right a:hover{color:var(--text)}
+  .bar-right .btn{padding:10px 18px;font-size:15px}
+
+  /* hero */
+  .hero{padding:84px 0 76px;background:radial-gradient(1100px 500px at 75% -10%,rgba(255,180,58,.08),transparent 60%)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero p.sub{font-size:19px;margin:20px 0 30px}
+  .hero .ph{aspect-ratio:4/3}
+  .bullets{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+  .bullets li{padding-left:30px;position:relative;color:var(--text);font-size:16px}
+  .bullets li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);clip-path:polygon(14% 44%, 0 65%, 40% 100%, 100% 16%, 84% 0%, 39% 64%)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+  .step .num{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{font-size:15px}
+
+  /* cases */
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .case .ph{aspect-ratio:16/10;margin-bottom:12px}
+  .case p{font-size:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:center}
+  .about .ph{aspect-ratio:3/4}
+  .about p{font-size:18px;color:var(--text)}
+
+  /* compare table */
+  .tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+  .tbl th,.tbl td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{color:var(--muted);font-weight:500;font-size:14px}
+  .tbl td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+  .tbl td{color:var(--muted)}
+  .tbl tr.me td{color:var(--text);background:rgba(255,180,58,.07)}
+  .tbl tr.me td:first-child{color:var(--accent)}
+  .tbl-note{font-size:13px;margin-top:14px}
+  .tbl-scroll{overflow-x:auto}
+
+  /* price */
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:40px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+  .includes{list-style:none}
+  .includes li{padding:9px 0 9px 30px;position:relative;font-size:16px}
+  .includes li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:16px;border-radius:50%;
+    background:var(--accent);clip-path:polygon(14% 44%, 0 65%, 40% 100%, 100% 16%, 84% 0%, 39% 64%)}
+  .price-side{border-left:1px solid var(--line);padding-left:40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+  .price-num{font-size:42px;font-weight:800;color:var(--accent);line-height:1.1}
+  .price-side p{font-size:15px}
+
+  /* objections */
+  .obj{display:grid;gap:14px}
+  .obj-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px}
+  .obj-item h3{font-size:17px;margin-bottom:8px;color:var(--accent)}
+  .obj-item p{font-size:15.5px}
+
+  /* stream */
+  .stream{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stream-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+  .stream p{max-width:640px;margin-bottom:10px}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;flex-shrink:0}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 20px;font-size:16px;max-width:760px}
+
+  /* final */
+  .final{text-align:center;background:radial-gradient(800px 400px at 50% 120%,rgba(255,180,58,.1),transparent 60%)}
+  .final p{max-width:520px;margin:18px auto 32px;font-size:18px}
+  .final .alt{margin-top:18px;font-size:15px}
+  .final .alt a{color:var(--accent)}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+
+  /* sticky mobile cta */
+  .sticky-cta{display:none}
+
+  @media(max-width:860px){
+    section{padding:52px 0}
+    .hero{padding:48px 0 56px}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .bullets{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .cases{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:24px}
+    .about .ph{aspect-ratio:4/3;max-width:340px}
+    .price-card{grid-template-columns:1fr;padding:28px}
+    .price-side{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
+    .stream-grid{grid-template-columns:1fr}
+    .bar-right .hide-m{display:none}
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px;
+      background:rgba(16,17,20,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+    .sticky-cta .btn{display:block;text-align:center;width:100%}
+    body{padding-bottom:76px}
+  }
+  @media(max-width:520px){ .steps{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">ИМЯ<span>·</span>ФАМИЛИЯ <!-- ПЛЕЙСХОЛДЕР: имя --></a>
+    <nav class="bar-right">
+      <a class="hide-m" href="tel:+70000000000">+7 ··· ··· ·· ··</a>
+      <a class="hide-m" href="https://t.me/USERNAME">Telegram</a>
+      <a class="btn" href="#cta">Обсудить выпуск</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 2. Первый экран -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Приезжаю к&nbsp;вам в&nbsp;офис и&nbsp;снимаю подкаст. Через 5&nbsp;дней&nbsp;— готовый выпуск.</h1>
+      <p class="sub">Камеры, микрофоны, свет — привожу с собой. Монтаж включён. <strong>Смета фиксируется до съёмки и не растёт.</strong></p>
+      <a class="btn" href="#cta">Обсудить мой выпуск</a>
+      <ul class="bullets">
+        <li>Никуда не ехать — снимаем у вас или где удобно</li>
+        <li>Под ключ: съёмка, звук, монтаж, обложка</li>
+        <li>Цена известна заранее. Доплат нет</li>
+        <li>3 вертикальных клипа из выпуска — в подарок</li>
+      </ul>
+    </div>
+    <div class="ph">сюда фото: съёмка в офисе клиента —<br>два спикера, кадр из-за камеры</div>
+  </div>
+</section>
+
+<!-- 3. Как это работает -->
+<section>
+  <div class="wrap">
+    <h2>От заявки до выпуска — четыре шага</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Пишете мне</h3><p>Десять минут в Telegram: о чём выпуск, где снимаем, когда. В ответ — дата и точная смета.</p></div>
+      <div class="step"><div class="num">02</div><h3>Приезжаю и снимаем</h3><p>Привожу две камеры, микрофоны, свет. Настройка — 40 минут, запись — час-два. Ваше дело — говорить.</p></div>
+      <div class="step"><div class="num">03</div><h3>Монтирую</h3><p>Склейка, звук, цвет, титры, обложка. Два круга правок включены в цену.</p></div>
+      <div class="step"><div class="num">04</div><h3>Отдаёте в эфир</h3><p>Готовый выпуск + 3 клипа для соцсетей + исходники. Обычно через 5 рабочих дней.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Примеры -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Как это выглядит</h2>
+    <div class="cases">
+      <div class="case"><div class="ph">сюда видео/кадр: пример выпуска №1</div><p>Ниша гостя, формат, что входило — подпись.</p></div>
+      <div class="case"><div class="ph">сюда видео/кадр: пример выпуска №2</div><p>Ниша гостя, формат, что входило — подпись.</p></div>
+      <div class="case"><div class="ph">сюда «до/после»: кадр с телефона → кадр из выпуска</div><p>Та же переговорка — до и после света и звука.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4.5 Кто я -->
+<section style="padding-top:0">
+  <div class="wrap about">
+    <div class="ph">сюда фото: вы с камерой на съёмке</div>
+    <div>
+      <h2>Кто снимает</h2>
+      <p>Меня зовут [Имя]. Снимаю и веду трансляции [N лет]. Работаю один: тот, с кем вы переписываетесь, и тот, кто приедет с камерами, — один человек. Поэтому смета не растёт: между нами нет менеджера, который «уточнит у продакшна».</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Сравнение -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Сколько стоит один выпуск подкаста в Москве</h2>
+    <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th></th><th>Цена выпуска</th><th>Что сверху</th></tr>
+      <tr><td>Студия с арендой</td><td>от&nbsp;2&nbsp;000&nbsp;₽/час</td><td>монтаж 10–15 тыс., звук 8–10 тыс., свет, выдача исходников — отдельно. Итого 50–70 тыс.</td></tr>
+      <tr><td>Продакшн-студия</td><td>50&nbsp;000–70&nbsp;000&nbsp;₽</td><td>гости едут к ним, смета «индивидуально»</td></tr>
+      <tr><td>Сам на телефон</td><td>бесплатно</td><td>звук с эхом, монтаж по вечерам, выпуск через месяц</td></tr>
+      <tr class="me"><td>Мой выезд</td><td><strong>25&nbsp;000&nbsp;₽, фикс</strong></td><td><strong>ничего. Цена в смете — финальная</strong></td></tr>
+    </table>
+    </div>
+    <p class="tbl-note">Цифры по студиям — из открытых прайсов московских студий и разборов на vc.ru.</p>
+  </div>
+</section>
+
+<!-- 6. Что входит + цена -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Один пакет. Одна цена.</h2>
+    <div class="price-card">
+      <ul class="includes">
+        <li>Выезд по Москве в любую локацию</li>
+        <li>Съёмка с двух камер, до 3 часов на площадке</li>
+        <li>Звук на петлички/микрофоны — без эха и «бочки»</li>
+        <li>Монтаж выпуска до 90 минут: склейка, звук, цвет, титры</li>
+        <li>Обложка выпуска</li>
+        <li>3 вертикальных клипа для Shorts/Reels</li>
+        <li>Два круга правок</li>
+        <li>Все исходники — ваши</li>
+      </ul>
+      <div class="price-side">
+        <div class="price-num">25 000 ₽</div>
+        <p><strong>за готовый выпуск</strong> в базовом формате: до 2 спикеров, выпуск до 90 минут, локация в Москве.</p>
+        <p>Формат другой — точная цифра в смете до съёмки. После сметы цена не меняется. Свет, «звукорежиссёр отдельно», «выдача материалов платно» — этого здесь нет.</p>
+        <a class="btn" href="#cta">Получить смету на мой выпуск</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Возражения -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Что обычно спрашивают</h2>
+    <div class="obj">
+      <div class="obj-item"><h3>«А потом смета вырастет?»</h3><p>Нет. Цена фиксируется в переписке до съёмки. Если на площадке что-то пошло не по плану — это мой риск, не ваш.</p></div>
+      <div class="obj-item"><h3>«Компактный комплект — а качество?»</h3><p>Посмотрите примеры выше. Звук пишется на отдельные микрофоны, картинка — с двух камер. Для подкаста это важнее размера кофра.</p></div>
+      <div class="obj-item"><h3>«А если не понравится монтаж?»</h3><p>Два круга правок включены. Правите комментариями по таймкодам — вношу.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Трансляции -->
+<section class="stream">
+  <div class="wrap stream-grid">
+    <div>
+      <h2>Нужна прямая трансляция мероприятия?</h2>
+      <p>Конференция, презентация, корпоратив — приезжаю с оборудованием, настраиваю эфир на YouTube/VK/нужную платформу, веду трансляцию до конца. Резервный канал интернета — всегда с собой: эфир не зависнет на середине.</p>
+      <p><strong>От 30 000 ₽, смета фиксированная</strong> — как и со съёмкой.</p>
+    </div>
+    <a class="btn" href="#cta">Обсудить трансляцию</a>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <details><summary>Где снимаем?</summary><p>У вас в офисе, в переговорке, дома, в лофте — где удобно вам и гостю. Нужны 15 м² и розетка.</p></details>
+    <details><summary>Сколько занимает съёмка?</summary><p>Настройка ~40 минут, запись час-два. Планируйте 3 часа на площадке.</p></details>
+    <details><summary>Когда будет готов выпуск?</summary><p>Обычно 5 рабочих дней после съёмки. Горит — обсудим.</p></details>
+    <details><summary>Исходники отдаёте?</summary><p>Да, все. Они ваши.</p></details>
+    <details><summary>Гость в другом городе?</summary><p>Снимаем вас вживую, гостя подключаем удалённо — звук и картинку гостя тоже приведу в порядок.</p></details>
+    <details><summary>За МКАД выезжаете?</summary><p>Да, дорога считается в смете заранее — без сюрпризов.</p></details>
+  </div>
+</section>
+
+<!-- 10. Финальный CTA -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <h2>Расскажите, что хотите снять</h2>
+    <p>Десять минут в Telegram — и у вас дата съёмки и точная смета. Бесплатно и ни к чему не обязывает.</p>
+    <a class="btn" href="https://t.me/USERNAME">Обсудить мой выпуск</a>
+    <p class="alt">или позвоните: <a href="tel:+70000000000">+7 ··· ··· ·· ··</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>[Имя Фамилия] — съёмка подкастов и онлайн-трансляции · Москва</div>
+    <div><a href="https://t.me/USERNAME">Telegram</a> · <a href="tel:+70000000000">+7 ··· ··· ·· ··</a> · <a href="mailto:mail@example.com">почта</a></div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn" href="#cta">Обсудить мой выпуск</a></div>
+
+</body>
+</html>
