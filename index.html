@@ -7,365 +7,422 @@
 <meta name="description" content="Приезжаю к вам в офис с камерами, микрофонами и светом. Снимаю подкаст, монтирую, отдаю готовый выпуск. Смета фиксируется до съёмки и не растёт.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0c; --bg2:#101014; --card:#16161c; --line:#26262e;
-    --text:#f2f1ec; --muted:#8f8f9a; --accent:#ff4d2e; --accent2:#ffb43a;
-    --mono:'JetBrains Mono',monospace; --radius:4px; --max:1140px;
+    --bg:#0b0b0d; --bg2:#111114; --line:#26262c; --line2:#3a3a42;
+    --text:#f1efe8; --muted:#8b8b96; --red:#ff3b1f; --paper:#f4f1ea; --ink:#181816;
+    --mono:'JetBrains Mono',monospace; --disp:'Unbounded',sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Golos Text',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:17px;overflow-x:hidden}
-  ::selection{background:var(--accent);color:#fff}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  section{padding:96px 0;position:relative}
-  h1,h2{font-family:'Unbounded',sans-serif;letter-spacing:-.01em}
-  h1{font-size:clamp(26px,4.2vw,54px);line-height:1.14;font-weight:900}
-  h2{font-size:clamp(21px,2.8vw,34px);line-height:1.22;font-weight:700;margin-bottom:34px}
+  body{font-family:'Golos Text',-apple-system,sans-serif;background:var(--bg);color:var(--text);
+    line-height:1.65;font-size:17px;overflow-x:hidden}
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
   p{color:var(--muted)}
   strong{color:var(--text)}
 
-  /* film grain */
-  .grain{position:fixed;inset:-100px;z-index:90;pointer-events:none;opacity:.5;
+  /* ─── film grain ─── */
+  .grain{position:fixed;inset:-100px;z-index:95;pointer-events:none;opacity:.45;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation:grain 0.6s steps(4) infinite}
+    animation:grain .6s steps(4) infinite}
   @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-40px,30px)}50%{transform:translate(30px,-50px)}75%{transform:translate(-30px,-20px)}100%{transform:translate(0,0)}}
 
-  /* mono labels */
-  .tc-label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:10px}
-  .tc-label::before{content:"";width:34px;height:1px;background:var(--accent)}
+  /* ─── custom cursor (desktop) ─── */
+  .cur{position:fixed;z-index:200;pointer-events:none;width:44px;height:44px;left:0;top:0;
+    transform:translate(-50%,-50%);display:none}
+  .cur::before,.cur::after{content:"";position:absolute;background:var(--red)}
+  .cur::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%)}
+  .cur::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%)}
+  .cur .ring{position:absolute;inset:6px;border:1px solid var(--red);border-radius:50%;
+    transition:transform .25s ease,opacity .25s ease}
+  .cur.on .ring{transform:scale(1.7)}
+  @media(pointer:fine){.cur{display:block} body{cursor:none} a,summary,button{cursor:none}}
 
-  /* buttons */
-  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:16px;font-family:'Golos Text',sans-serif;
-    padding:18px 34px;border-radius:var(--radius);text-decoration:none;position:relative;
-    transition:transform .15s ease,box-shadow .15s ease;will-change:transform}
-  .btn:hover{box-shadow:0 10px 34px rgba(255,77,46,.35)}
-  .btn .mono-tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;opacity:.7;margin-top:2px}
-  .btn-ghost{color:var(--text);text-decoration:none;font-weight:500;padding:18px 10px}
-  .btn-ghost:hover{color:var(--accent)}
+  /* ─── side rail ─── */
+  .rail{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:80;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 0;
+    background:rgba(11,11,13,.6);backdrop-filter:blur(8px)}
+  .rail .rec{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--red)}
+  .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{50%{opacity:.12}}
+  .rail .tcv{writing-mode:vertical-rl;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted)}
+  .rail .sec{writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--text);text-transform:uppercase}
 
-  /* placeholders */
-  .ph{background:linear-gradient(135deg,var(--card) 0%,var(--bg2) 100%);border:1px dashed var(--line);border-radius:var(--radius);
-    display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--mono);font-size:12px;
-    letter-spacing:.06em;text-align:center;padding:18px;position:relative;overflow:hidden}
-  .ph::after{content:"NO SIGNAL";position:absolute;bottom:10px;right:12px;font-size:9px;letter-spacing:.3em;opacity:.4}
+  main{padding-left:64px}
 
-  /* header */
-  header{position:sticky;top:0;z-index:100;background:rgba(10,10,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--max);margin:0 auto}
-  .logo{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.1em;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px}
-  .rec-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:blink 1.4s steps(1) infinite}
-  @keyframes blink{50%{opacity:.15}}
-  .bar-right{display:flex;align-items:center;gap:20px;font-size:14px}
-  .bar-right a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px}
-  .bar-right a:hover{color:var(--text)}
-  .bar-right .btn{padding:11px 20px;font-size:14px}
+  /* ─── top bar ─── */
+  header{position:fixed;top:0;left:64px;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 28px;mix-blend-mode:difference}
+  .logo{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-decoration:none;color:#fff}
+  header .tg{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#fff;text-decoration:none;border-bottom:1px solid #fff;padding-bottom:2px}
 
-  /* ===== HERO / VIEWFINDER ===== */
-  .hero{min-height:92vh;display:flex;align-items:center;padding:40px 0 80px;position:relative}
-  .vf{position:absolute;inset:22px;pointer-events:none;z-index:5}
-  .vf .c{position:absolute;width:34px;height:34px;border:2px solid rgba(242,241,236,.8)}
-  .vf .tl{top:0;left:0;border-right:none;border-bottom:none}
-  .vf .tr{top:0;right:0;border-left:none;border-bottom:none}
-  .vf .bl{bottom:0;left:0;border-right:none;border-top:none}
-  .vf .br{bottom:0;right:0;border-left:none;border-top:none}
-  .vf .hud{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(242,241,236,.75)}
-  .vf .hud-rec{top:14px;left:54px;display:flex;align-items:center;gap:8px;color:var(--accent)}
-  .vf .hud-tc{top:14px;right:54px}
-  .vf .hud-meta{bottom:14px;left:54px;display:flex;gap:26px}
-  .vf .hud-batt{bottom:14px;right:54px}
-  .thirds{position:absolute;inset:0;opacity:.06;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);
-    background-size:33.34% 33.34%}
-  .hero-inner{position:relative;z-index:10;width:100%}
-  .hero h1{max-width:880px;margin-bottom:26px}
-  .hero h1 .acc{color:var(--accent)}
-  .hero p.sub{font-size:19px;max-width:560px;margin-bottom:38px}
-  .hero-cta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  #wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;opacity:.85;z-index:1;pointer-events:none}
-  .bullets{list-style:none;margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
-  .bullets li{padding:20px 22px;font-size:14.5px;color:var(--text);border-right:1px solid var(--line);background:rgba(22,22,28,.6);backdrop-filter:blur(4px)}
-  .bullets li:last-child{border-right:none}
-  .bullets li span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px}
+  /* ─── HERO ─── */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:110px 0 0}
+  #wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px;opacity:.9;pointer-events:none}
+  .hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--red);text-transform:uppercase;
+    padding:0 28px;margin-bottom:4vh;display:flex;gap:14px;align-items:center}
+  .hero-kicker::after{content:"";flex:1;height:1px;background:var(--line2)}
+  .hline{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.96;letter-spacing:-.01em;
+    font-size:clamp(44px,10.5vw,170px);padding:0 28px;white-space:nowrap}
+  .hline .reveal{display:inline-block;clip-path:inset(0 100% 0 0);animation:wipe 1s cubic-bezier(.77,0,.18,1) forwards}
+  .hline:nth-of-type(2) .reveal{animation-delay:.2s}
+  .hline:nth-of-type(3) .reveal{animation-delay:.4s}
+  @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+  .hl-ghost{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+  .hl-red{color:var(--red)}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:6vh 28px 12vh;flex-wrap:wrap}
+  .hero-sub{max-width:430px;font-size:18px;color:var(--muted)}
+  .hero-sub strong{color:var(--text)}
 
-  /* reveal on scroll */
-  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  /* big link */
+  .biglink{font-family:var(--disp);font-weight:700;font-size:clamp(17px,1.6vw,24px);color:var(--text);text-decoration:none;
+    text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:14px;
+    border-bottom:3px solid var(--red);padding-bottom:8px;transition:color .2s}
+  .biglink:hover{color:var(--red)}
+  .biglink .arr{font-family:var(--mono);font-weight:400;color:var(--red);transition:transform .25s}
+  .biglink:hover .arr{transform:translateX(8px)}
+
+  /* ─── marquee ─── */
+  .marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--bg2)}
+  .marq-in{display:flex;width:max-content;animation:marq 26s linear infinite;font-family:var(--disp);font-weight:700;
+    font-size:clamp(15px,1.6vw,22px);text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
+  .marq-in span{padding:0 26px;white-space:nowrap}
+  .marq-in span i{font-style:normal;color:var(--red);padding-right:26px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ─── sections common ─── */
+  section{position:relative;padding:130px 0}
+  .pad{padding-left:28px;padding-right:28px}
+  section{overflow:hidden}
+  .ghost{position:absolute;top:40px;right:-10px;font-family:var(--disp);font-weight:900;
+    font-size:clamp(120px,22vw,340px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--line2);
+    opacity:.5;pointer-events:none;user-select:none;z-index:0}
+  .sec-head{position:relative;z-index:2;margin-bottom:60px}
+  .sec-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+  h2{font-family:var(--disp);font-weight:900;font-size:clamp(26px,4.4vw,56px);line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+  h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--text)}
+
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
   .rv.in{opacity:1;transform:none}
 
-  /* steps — timeline */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
-  .step{padding:34px 28px;border-right:1px solid var(--line);position:relative;background:var(--bg2)}
-  .step:last-child{border-right:none}
-  .step .tc{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;margin-bottom:16px}
-  .step h3{font-size:17px;margin-bottom:10px;font-weight:600}
-  .step p{font-size:14.5px}
-  .step::before{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:var(--accent);transition:width 1s ease .2s}
-  .step.in::before{width:100%}
+  /* ─── filmstrip steps ─── */
+  .strip-wrap{position:relative;z-index:2}
+  .strip{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 28px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    background:
+      repeating-linear-gradient(90deg,transparent 0 14px,var(--bg) 14px 30px) top/100% 22px no-repeat,
+      repeating-linear-gradient(90deg,transparent 0 14px,var(--bg) 14px 30px) bottom/100% 22px no-repeat,
+      var(--bg2)}
+  .strip::-webkit-scrollbar{display:none}
+  .frame{flex:0 0 min(420px,82vw);scroll-snap-align:start;border:1px solid var(--line2);margin-right:-1px;
+    padding:36px 32px 44px;background:var(--bg);position:relative}
+  .frame .fnum{font-family:var(--disp);font-weight:900;font-size:64px;line-height:1;color:transparent;
+    -webkit-text-stroke:1.2px var(--red);margin-bottom:22px}
+  .frame .ftc{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted)}
+  .frame h3{font-family:var(--disp);font-weight:700;font-size:19px;text-transform:uppercase;margin-bottom:12px}
+  .frame p{font-size:15px}
+  .strip-hint{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);padding:14px 28px 0;text-transform:uppercase}
 
-  /* cases */
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .case .ph{aspect-ratio:16/10;margin-bottom:14px}
-  .case p{font-size:13.5px;font-family:var(--mono);letter-spacing:.04em}
+  /* ─── cases ─── */
+  .cases{display:grid;grid-template-columns:1.3fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);position:relative;z-index:2}
+  .case{background:var(--bg);padding:0}
+  .case:first-child{grid-row:span 2;display:flex;flex-direction:column}
+  .case:first-child .ph{aspect-ratio:auto;flex:1;min-height:300px}
+  .case .ph{aspect-ratio:16/10;width:100%;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-align:center;padding:20px;position:relative;
+    background:linear-gradient(135deg,var(--bg2),var(--bg))}
+  .case .ph::after{content:"NO SIGNAL";position:absolute;bottom:12px;right:14px;font-size:9px;letter-spacing:.3em;opacity:.35}
+  .case .cap{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);padding:14px 18px;border-top:1px solid var(--line)}
 
-  /* about */
-  .about{display:grid;grid-template-columns:340px 1fr;gap:54px;align-items:center}
-  .about .ph{aspect-ratio:3/4}
-  .about p{font-size:19px;color:var(--text);line-height:1.7}
+  /* ─── about ─── */
+  .about{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:70px;align-items:center;position:relative;z-index:2}
+  .about .ph{aspect-ratio:3/4;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-family:var(--mono);font-size:12px;text-align:center;padding:20px;transform:rotate(-1.6deg);background:var(--bg2)}
+  .about-txt p{font-size:21px;line-height:1.7;color:var(--text)}
+  .about-txt .mark{background:linear-gradient(transparent 62%,rgba(255,59,31,.4) 62%)}
 
-  /* compare */
-  .tbl-scroll{overflow-x:auto;border:1px solid var(--line)}
-  .tbl{width:100%;border-collapse:collapse;font-size:15px}
-  .tbl th,.tbl td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  .tbl tr:last-child td{border-bottom:none}
-  .tbl th{color:var(--muted);font-weight:400;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-  .tbl td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
-  .tbl td{color:var(--muted)}
-  .tbl tr.me td{color:var(--text);background:rgba(255,77,46,.08)}
-  .tbl tr.me td:first-child{color:var(--accent)}
-  .tbl-note{font-size:13px;margin-top:14px;font-family:var(--mono)}
+  /* ─── compare ─── */
+  .cmp{position:relative;z-index:2;border-top:1px solid var(--line)}
+  .cmp-row{display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(130px,.9fr) 2fr;gap:24px;
+    padding:30px 28px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .2s}
+  .cmp-row:hover{background:var(--bg2)}
+  .cmp-row .c1{font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase}
+  .cmp-row .c2{font-family:var(--mono);font-size:15px;color:var(--text)}
+  .cmp-row .c3{font-size:15px;color:var(--muted)}
+  .cmp-row.head{padding:14px 28px;border-bottom:1px solid var(--line2)}
+  .cmp-row.head div{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+  .cmp-row.me{background:rgba(255,59,31,.07)}
+  .cmp-row.me .c1{color:var(--red)}
+  .cmp-row.me .c2,.cmp-row.me .c3{color:var(--text);font-weight:500}
+  .cmp-note{font-family:var(--mono);font-size:12px;color:var(--muted);padding:16px 28px 0}
 
-  /* price */
-  .price-card{border:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;background:var(--bg2)}
-  .includes{list-style:none;padding:40px}
-  .includes li{padding:10px 0 10px 28px;position:relative;font-size:15.5px;border-bottom:1px dashed var(--line)}
-  .includes li:last-child{border-bottom:none}
-  .includes li::before{content:"+";position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-weight:500}
-  .price-side{border-left:1px solid var(--line);padding:40px;display:flex;flex-direction:column;justify-content:center;gap:18px}
-  .price-num{font-family:'Unbounded',sans-serif;font-size:46px;font-weight:900;color:var(--accent);line-height:1.05}
-  .price-side p{font-size:14.5px}
+  /* ─── СМЕТА (paper) ─── */
+  .smeta-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .smeta-grid{display:grid;grid-template-columns:1fr minmax(340px,560px);gap:70px;align-items:center;position:relative;z-index:2}
+  .smeta-side h2{margin-bottom:26px}
+  .smeta-side p{font-size:17px;max-width:430px;margin-bottom:18px}
+  .paper{background:var(--paper);color:var(--ink);font-family:var(--mono);padding:44px 42px 50px;
+    transform:rotate(1.2deg);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.55);
+    background-image:linear-gradient(rgba(24,24,22,.04) 1px,transparent 1px);background-size:100% 28px}
+  .paper .p-head{font-size:11px;letter-spacing:.3em;text-transform:uppercase;border-bottom:2px solid var(--ink);
+    padding-bottom:12px;margin-bottom:22px;display:flex;justify-content:space-between}
+  .paper ul{list-style:none}
+  .paper li{display:flex;align-items:baseline;font-size:13.5px;padding:7px 0;gap:8px}
+  .paper li .dots{flex:1;border-bottom:1px dotted rgba(24,24,22,.5);transform:translateY(-3px)}
+  .paper li .ok{white-space:nowrap}
+  .paper .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);
+    margin-top:20px;padding-top:18px;font-weight:700;font-size:15px;letter-spacing:.06em}
+  .paper .total .sum{font-family:var(--disp);font-size:34px;font-weight:900}
+  .paper .p-foot{font-size:11px;margin-top:16px;color:rgba(24,24,22,.65);line-height:1.6}
+  .stamp{position:absolute;right:22px;bottom:84px;width:150px;height:150px;border:3px solid var(--red);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-align:center;color:var(--red);
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;line-height:1.7;text-transform:uppercase;
+    transform:rotate(-14deg);opacity:.85;mix-blend-mode:multiply}
+  .stamp::before{content:"";position:absolute;inset:8px;border:1px solid var(--red);border-radius:50%}
 
-  /* objections */
-  .obj{display:grid;gap:0;border:1px solid var(--line)}
-  .obj-item{padding:28px 32px;border-bottom:1px solid var(--line);background:var(--bg2)}
-  .obj-item:last-child{border-bottom:none}
-  .obj-item h3{font-size:16px;margin-bottom:8px;color:var(--accent2);font-weight:600}
-  .obj-item p{font-size:15px;max-width:760px}
+  /* ─── objections ─── */
+  .obj{position:relative;z-index:2;border-top:1px solid var(--line)}
+  .obj-item{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:30px;padding:36px 28px;border-bottom:1px solid var(--line)}
+  .obj-item h3{font-family:var(--disp);font-weight:700;font-size:18px;text-transform:uppercase;color:var(--text)}
+  .obj-item h3 span{color:var(--red)}
+  .obj-item p{font-size:16px;max-width:640px}
 
-  /* stream */
-  .stream{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stream-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-  .stream p{max-width:620px;margin-bottom:12px}
+  /* ─── stream banner ─── */
+  .live{padding:0}
+  .live-in{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:center;padding:70px 28px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:
+    repeating-linear-gradient(-45deg,transparent 0 26px,rgba(255,59,31,.05) 26px 52px)}
+  .live h2{font-size:clamp(22px,3vw,38px);margin-bottom:14px}
+  .live p{max-width:560px;font-size:16px}
 
-  /* faq */
+  /* ─── FAQ ─── */
+  .faq{position:relative;z-index:2;max-width:860px}
   details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;padding:22px 0;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary{padding:26px 0;font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase;
+    list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--accent);font-family:var(--mono);font-size:20px;flex-shrink:0;transition:transform .2s}
+  summary::after{content:"+";color:var(--red);font-family:var(--mono);font-size:24px;transition:transform .2s}
   details[open] summary::after{transform:rotate(45deg)}
-  details p{padding:0 0 22px;font-size:15.5px;max-width:760px}
+  details p{padding:0 0 26px;font-size:16px;max-width:700px}
 
-  /* final */
-  .final{text-align:center;padding:130px 0;position:relative;overflow:hidden}
-  .final .vf2{position:absolute;inset:26px;border:1px solid rgba(242,241,236,.12);pointer-events:none}
-  .final p{max-width:520px;margin:20px auto 38px;font-size:18px}
-  .final .alt{margin-top:22px;font-size:14px;font-family:var(--mono)}
-  .final .alt a{color:var(--accent)}
+  /* ─── FINAL ─── */
+  .final{padding:150px 0 120px;text-align:left}
+  .final .hline{font-size:clamp(36px,8vw,120px)}
+  .final-foot{padding:7vh 28px 0;display:flex;gap:50px;align-items:center;flex-wrap:wrap}
+  .final-foot p{max-width:380px;font-size:16px}
 
-  footer{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--muted);font-family:var(--mono)}
-  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:30px 28px;font-family:var(--mono);font-size:12px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   footer a{color:var(--muted)}
 
   .sticky-cta{display:none}
 
   @media(prefers-reduced-motion:reduce){
-    .grain,.rec-dot{animation:none}
+    .grain,.rec-dot,.marq-in{animation:none}
+    .hline .reveal{animation:none;clip-path:none}
     .rv{opacity:1;transform:none;transition:none}
-    .step::before{transition:none}
   }
-  @media(max-width:900px){
-    section{padding:60px 0}
-    .hero{min-height:auto;padding:56px 0 100px}
-    .vf{inset:10px}
-    .vf .hud-meta{display:none}
-    .vf .hud-rec{left:44px;top:8px}
-    .vf .hud-tc{right:44px;top:8px}
-    .vf .hud-batt{display:none}
-    .vf .c{width:22px;height:22px}
-    .bullets{grid-template-columns:1fr 1fr;margin-top:40px}
-    .bullets li:nth-child(2n){border-right:none}
-    .bullets li:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .steps{grid-template-columns:1fr 1fr}
-    .step:nth-child(2n){border-right:none}
-    .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  @media(max-width:920px){
+    main{padding-left:0}
+    .rail{display:none}
+    header{left:0;padding:14px 18px}
+    section{padding:80px 0}
+    .pad{padding-left:18px;padding-right:18px}
+    .hero-kicker{padding:0 18px}
+    .hline{padding:0 18px;font-size:clamp(34px,11.5vw,90px)}
+    .hero-foot{padding:5vh 18px 14vh}
+    .ghost{font-size:30vw;top:10px}
     .cases{grid-template-columns:1fr}
-    .about{grid-template-columns:1fr;gap:28px}
-    .about .ph{aspect-ratio:4/3;max-width:360px}
-    .price-card{grid-template-columns:1fr}
-    .price-side{border-left:none;border-top:1px solid var(--line)}
-    .stream-grid{grid-template-columns:1fr}
-    .bar-right .hide-m{display:none}
-    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:110;padding:12px 16px;
-      background:rgba(10,10,12,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-    .sticky-cta .btn{display:block;text-align:center;width:100%}
-    body{padding-bottom:78px}
-  }
-  @media(max-width:560px){
-    .steps{grid-template-columns:1fr}
-    .step{border-right:none;border-bottom:1px solid var(--line)}
-    .step:last-child{border-bottom:none}
-    .bullets{grid-template-columns:1fr}
-    .bullets li{border-right:none;border-bottom:1px solid var(--line)}
-    .bullets li:last-child{border-bottom:none}
+    .case:first-child{grid-row:auto;display:block}
+    .case:first-child .ph{aspect-ratio:16/10;min-height:0}
+    .about{grid-template-columns:1fr;gap:34px}
+    .about .ph{max-width:330px}
+    .smeta-grid{grid-template-columns:1fr;gap:50px}
+    .paper{padding:32px 24px 40px;transform:rotate(0deg)}
+    .stamp{width:120px;height:120px;right:10px;bottom:150px;font-size:9.5px}
+    .cmp-row{grid-template-columns:1fr;gap:6px;padding:24px 18px}
+    .cmp-row.head{display:none}
+    .obj-item{grid-template-columns:1fr;gap:10px;padding:28px 18px}
+    .live-in{grid-template-columns:1fr;gap:28px}
+    .final .hline{font-size:clamp(30px,10vw,70px)}
+    .final-foot{padding:5vh 18px 0}
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:120;padding:12px 14px;
+      background:rgba(11,11,13,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+    .sticky-cta a{display:block;text-align:center;background:var(--red);color:#fff;text-decoration:none;
+      font-weight:600;font-size:16px;padding:16px;border-radius:4px}
+    body{padding-bottom:76px}
   }
 </style>
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"><span class="ring"></span></div>
+
+<div class="rail" aria-hidden="true">
+  <div class="rec"><span class="rec-dot"></span>REC</div>
+  <div class="sec" id="railSec">HERO</div>
+  <div class="tcv" id="tc">00:00:00:00</div>
+</div>
 
 <header>
-  <div class="bar">
-    <a class="logo" href="#"><span class="rec-dot"></span>ИМЯ_ФАМИЛИЯ <!-- ПЛЕЙСХОЛДЕР --></a>
-    <nav class="bar-right">
-      <a class="hide-m" href="tel:+70000000000">+7 ··· ··· ·· ··</a>
-      <a class="hide-m" href="https://t.me/USERNAME">TELEGRAM</a>
-      <a class="btn" href="#cta">Обсудить выпуск</a>
-    </nav>
-  </div>
+  <a class="logo" href="#">ИМЯ_ФАМИЛИЯ<!-- ПЛЕЙСХОЛДЕР --></a>
+  <a class="tg" href="https://t.me/USERNAME">TG → ОБСУДИТЬ ВЫПУСК</a>
 </header>
 
+<main>
+
 <!-- HERO -->
-<section class="hero">
-  <div class="vf" aria-hidden="true">
-    <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
-    <div class="thirds"></div>
-    <div class="hud hud-rec"><span class="rec-dot"></span>REC</div>
-    <div class="hud hud-tc" id="tc">00:00:00:00</div>
-    <div class="hud hud-meta"><span>4K&nbsp;25p</span><span>ƒ/1.8</span><span>ISO&nbsp;400</span><span>WB&nbsp;5600K</span></div>
-    <div class="hud hud-batt">MOSCOW&nbsp;/&nbsp;ON&nbsp;LOCATION</div>
-  </div>
+<section class="hero" data-sec="HERO" style="padding-top:0;padding-bottom:0">
   <canvas id="wave" aria-hidden="true"></canvas>
-  <div class="wrap hero-inner">
-    <div class="tc-label">Выездная съёмка подкастов — Москва</div>
-    <h1>Приезжаю к&nbsp;вам и&nbsp;снимаю подкаст. Через 5&nbsp;дней&nbsp;— <span class="acc">готовый выпуск</span>.</h1>
-    <p class="sub">Камеры, микрофоны, свет — привожу с собой. Монтаж включён. <strong>Смета фиксируется до съёмки и не растёт.</strong></p>
-    <div class="hero-cta">
-      <a class="btn magnetic" href="#cta">Обсудить мой выпуск<span class="mono-tag">≈ 10 минут в Telegram</span></a>
-    </div>
-    <ul class="bullets">
-      <li><span>01 / LOCATION</span>Никуда не ехать — снимаем у вас или где удобно</li>
-      <li><span>02 / FULL CYCLE</span>Под ключ: съёмка, звук, монтаж, обложка</li>
-      <li><span>03 / FIXED</span>Цена известна заранее. Доплат нет</li>
-      <li><span>04 / BONUS</span>3 вертикальных клипа из выпуска — в подарок</li>
-    </ul>
+  <div class="hero-kicker">Выездная съёмка подкастов · Москва</div>
+  <div class="hline"><span class="reveal">Приезжаю.</span></div>
+  <div class="hline"><span class="reveal hl-ghost">Снимаю.</span></div>
+  <div class="hline"><span class="reveal hl-red">Отдаю выпуск.</span></div>
+  <div class="hero-foot">
+    <p class="hero-sub">Подкаст под ключ у вас в офисе: камеры, микрофоны, свет — привожу с собой. Монтаж включён. Через 5 дней — готовый выпуск. <strong>Смета фиксируется до съёмки и не растёт.</strong></p>
+    <a class="biglink" href="#cta">Обсудить мой выпуск <span class="arr">→</span></a>
   </div>
 </section>
 
-<!-- STEPS -->
-<section>
-  <div class="wrap">
-    <div class="tc-label rv">Процесс</div>
-    <h2 class="rv">От заявки до выпуска — четыре шага</h2>
-    <div class="steps">
-      <div class="step rv"><div class="tc">TC 00:01</div><h3>Пишете мне</h3><p>Десять минут в Telegram: о чём выпуск, где снимаем, когда. В ответ — дата и точная смета.</p></div>
-      <div class="step rv"><div class="tc">TC 00:02</div><h3>Приезжаю и снимаем</h3><p>Привожу две камеры, микрофоны, свет. Настройка — 40 минут, запись — час-два. Ваше дело — говорить.</p></div>
-      <div class="step rv"><div class="tc">TC 00:03</div><h3>Монтирую</h3><p>Склейка, звук, цвет, титры, обложка. Два круга правок включены в цену.</p></div>
-      <div class="step rv"><div class="tc">TC 00:04</div><h3>Отдаёте в эфир</h3><p>Готовый выпуск + 3 клипа для соцсетей + исходники. Обычно через 5 рабочих дней.</p></div>
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-in">
+    <span>Приехал <i>→</i> Снял <i>→</i> Смонтировал <i>→</i> Отдал <i>→</i></span>
+    <span>Приехал <i>→</i> Снял <i>→</i> Смонтировал <i>→</i> Отдал <i>→</i></span>
+    <span>Приехал <i>→</i> Снял <i>→</i> Смонтировал <i>→</i> Отдал <i>→</i></span>
+    <span>Приехал <i>→</i> Снял <i>→</i> Смонтировал <i>→</i> Отдал <i>→</i></span>
+  </div>
+</div>
+
+<!-- STEPS / FILMSTRIP -->
+<section data-sec="ПРОЦЕСС">
+  <div class="ghost">01</div>
+  <div class="pad sec-head rv">
+    <div class="sec-kicker">Процесс</div>
+    <h2>Четыре шага<br>до <em>эфира</em></h2>
+  </div>
+  <div class="strip-wrap rv">
+    <div class="strip">
+      <div class="frame"><div class="ftc">TC 00:01</div><div class="fnum">01</div><h3>Пишете мне</h3><p>Десять минут в Telegram: о чём выпуск, где снимаем, когда. В ответ — дата и точная смета.</p></div>
+      <div class="frame"><div class="ftc">TC 00:02</div><div class="fnum">02</div><h3>Приезжаю и снимаем</h3><p>Привожу две камеры, микрофоны, свет. Настройка — 40 минут, запись — час-два. Ваше дело — говорить.</p></div>
+      <div class="frame"><div class="ftc">TC 00:03</div><div class="fnum">03</div><h3>Монтирую</h3><p>Склейка, звук, цвет, титры, обложка. Два круга правок включены в цену.</p></div>
+      <div class="frame"><div class="ftc">TC 00:04</div><div class="fnum">04</div><h3>Отдаёте в эфир</h3><p>Готовый выпуск + 3 клипа для соцсетей + исходники. Обычно через 5 рабочих дней.</p></div>
     </div>
+    <div class="strip-hint">← плёнку можно листать →</div>
   </div>
 </section>
 
 <!-- CASES -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="tc-label rv">Примеры</div>
-    <h2 class="rv">Как это выглядит</h2>
+<section data-sec="ПРИМЕРЫ" style="padding-top:30px">
+  <div class="ghost">02</div>
+  <div class="pad sec-head rv">
+    <div class="sec-kicker">Примеры</div>
+    <h2>Как это <em>выглядит</em></h2>
+  </div>
+  <div class="pad rv">
     <div class="cases">
-      <div class="case rv"><div class="ph">сюда видео: пример выпуска №1</div><p>// ниша гостя · формат · что входило</p></div>
-      <div class="case rv"><div class="ph">сюда видео: пример выпуска №2</div><p>// ниша гостя · формат · что входило</p></div>
-      <div class="case rv"><div class="ph">сюда «до/после»: кадр с телефона → кадр из выпуска</div><p>// та же переговорка — до и после света и звука</p></div>
+      <div class="case"><div class="ph">сюда видео: пример выпуска №1</div><div class="cap">// ниша гостя · формат · что входило</div></div>
+      <div class="case"><div class="ph">сюда видео: пример выпуска №2</div><div class="cap">// ниша гостя · формат · что входило</div></div>
+      <div class="case"><div class="ph">сюда «до/после»: кадр с телефона → кадр из выпуска</div><div class="cap">// та же переговорка — до и после света и звука</div></div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section style="padding-top:0">
-  <div class="wrap about">
+<section data-sec="КТО СНИМАЕТ" style="padding-top:30px">
+  <div class="pad about">
     <div class="ph rv">сюда фото: вы с камерой на съёмке</div>
-    <div class="rv">
-      <div class="tc-label">Кто снимает</div>
-      <h2>Один человек. Вся цепочка.</h2>
-      <p>Меня зовут [Имя]. Снимаю и веду трансляции [N лет]. Работаю один: тот, с кем вы переписываетесь, и тот, кто приедет с камерами, — один человек. Поэтому смета не растёт: между нами нет менеджера, который «уточнит у продакшна».</p>
+    <div class="about-txt rv">
+      <div class="sec-kicker">Кто снимает</div>
+      <h2 style="margin-bottom:26px">Один человек.<br>Вся цепочка.</h2>
+      <p>Меня зовут [Имя]. Снимаю и веду трансляции [N лет]. Работаю один: тот, с кем вы переписываетесь, и тот, кто приедет с камерами, — один человек. <span class="mark">Поэтому смета не растёт</span> — между нами нет менеджера, который «уточнит у продакшна».</p>
     </div>
   </div>
 </section>
 
 <!-- COMPARE -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="tc-label rv">Рынок</div>
-    <h2 class="rv">Сколько стоит один выпуск подкаста в Москве</h2>
-    <div class="tbl-scroll rv">
-    <table class="tbl">
-      <tr><th></th><th>Цена выпуска</th><th>Что сверху</th></tr>
-      <tr><td>Студия с арендой</td><td>от&nbsp;2&nbsp;000&nbsp;₽/час</td><td>монтаж 10–15 тыс., звук 8–10 тыс., свет, выдача исходников — отдельно. Итого 50–70 тыс.</td></tr>
-      <tr><td>Продакшн-студия</td><td>50&nbsp;000–70&nbsp;000&nbsp;₽</td><td>гости едут к ним, смета «индивидуально»</td></tr>
-      <tr><td>Сам на телефон</td><td>бесплатно</td><td>звук с эхом, монтаж по вечерам, выпуск через месяц</td></tr>
-      <tr class="me"><td>Мой выезд</td><td><strong>25&nbsp;000&nbsp;₽, фикс</strong></td><td><strong>ничего. Цена в смете — финальная</strong></td></tr>
-    </table>
-    </div>
-    <p class="tbl-note">// цифры по студиям — из открытых прайсов московских студий и разборов на vc.ru</p>
+<section data-sec="РЫНОК" style="padding-top:30px">
+  <div class="ghost">03</div>
+  <div class="pad sec-head rv">
+    <div class="sec-kicker">Рынок</div>
+    <h2>Почём выпуск<br>подкаста <em>в Москве</em></h2>
   </div>
+  <div class="cmp rv">
+    <div class="cmp-row head"><div>Вариант</div><div>Цена выпуска</div><div>Что сверху</div></div>
+    <div class="cmp-row"><div class="c1">Студия с арендой</div><div class="c2">от 2 000 ₽/час</div><div class="c3">монтаж 10–15 тыс., звук 8–10 тыс., свет, выдача исходников — отдельно. Итого 50–70 тыс.</div></div>
+    <div class="cmp-row"><div class="c1">Продакшн-студия</div><div class="c2">50–70 тыс. ₽</div><div class="c3">гости едут к ним, смета «индивидуально»</div></div>
+    <div class="cmp-row"><div class="c1">Сам на телефон</div><div class="c2">бесплатно</div><div class="c3">звук с эхом, монтаж по вечерам, выпуск через месяц</div></div>
+    <div class="cmp-row me"><div class="c1">Мой выезд</div><div class="c2">25 000 ₽, фикс</div><div class="c3">ничего. Цена в смете — финальная</div></div>
+  </div>
+  <div class="cmp-note rv">// цифры по студиям — из открытых прайсов московских студий и разборов на vc.ru</div>
 </section>
 
-<!-- PRICE -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="tc-label rv">Пакет</div>
-    <h2 class="rv">Один пакет. Одна цена.</h2>
-    <div class="price-card rv">
-      <ul class="includes">
-        <li>Выезд по Москве в любую локацию</li>
-        <li>Съёмка с двух камер, до 3 часов на площадке</li>
-        <li>Звук на петлички/микрофоны — без эха и «бочки»</li>
-        <li>Монтаж выпуска до 90 минут: склейка, звук, цвет, титры</li>
-        <li>Обложка выпуска</li>
-        <li>3 вертикальных клипа для Shorts/Reels</li>
-        <li>Два круга правок</li>
-        <li>Все исходники — ваши</li>
+<!-- СМЕТА -->
+<section class="smeta-sec" data-sec="СМЕТА">
+  <div class="pad smeta-grid">
+    <div class="smeta-side rv">
+      <div class="sec-kicker">Пакет</div>
+      <h2>Смета — одна.<br>И <em>финальная</em>.</h2>
+      <p>Базовый формат: до 2 спикеров, выпуск до 90 минут, локация в Москве. Формат другой — точная цифра в смете до съёмки.</p>
+      <p>После сметы цена не меняется. Свет, «звукорежиссёр отдельно», «выдача материалов платно» — этого здесь нет.</p>
+      <a class="biglink" href="#cta" style="margin-top:14px">Получить смету <span class="arr">→</span></a>
+    </div>
+    <div class="paper rv">
+      <div class="p-head"><span>Смета № 001</span><span>Москва</span></div>
+      <ul>
+        <li><span>Выезд по Москве в любую локацию</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>Съёмка с двух камер, до 3 ч на площадке</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>Звук на петлички — без эха и «бочки»</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>Монтаж до 90 мин: склейка, звук, цвет, титры</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>Обложка выпуска</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>3 вертикальных клипа Shorts/Reels</span><span class="dots"></span><span class="ok">подарок</span></li>
+        <li><span>Два круга правок</span><span class="dots"></span><span class="ok">вкл.</span></li>
+        <li><span>Все исходники</span><span class="dots"></span><span class="ok">ваши</span></li>
+        <li><span>Скрытые доплаты</span><span class="dots"></span><span class="ok" style="color:var(--red)">нет</span></li>
       </ul>
-      <div class="price-side">
-        <div class="price-num">25 000 ₽</div>
-        <p><strong>за готовый выпуск</strong> в базовом формате: до 2 спикеров, выпуск до 90 минут, локация в Москве.</p>
-        <p>Формат другой — точная цифра в смете до съёмки. После сметы цена не меняется. Свет, «звукорежиссёр отдельно», «выдача материалов платно» — этого здесь нет.</p>
-        <a class="btn magnetic" href="#cta">Получить смету на мой выпуск</a>
-      </div>
+      <div class="total"><span>Итого</span><span class="sum">25 000 ₽</span></div>
+      <div class="p-foot">// цена за готовый выпуск в базовом формате. фиксируется в переписке до съёмки.</div>
+      <div class="stamp">цена<br>финальная<br>·<br>доплат нет</div>
     </div>
   </div>
 </section>
 
 <!-- OBJECTIONS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="tc-label rv">Честно</div>
-    <h2 class="rv">Что обычно спрашивают</h2>
-    <div class="obj rv">
-      <div class="obj-item"><h3>«А потом смета вырастет?»</h3><p>Нет. Цена фиксируется в переписке до съёмки. Если на площадке что-то пошло не по плану — это мой риск, не ваш.</p></div>
-      <div class="obj-item"><h3>«Компактный комплект — а качество?»</h3><p>Посмотрите примеры выше. Звук пишется на отдельные микрофоны, картинка — с двух камер. Для подкаста это важнее размера кофра.</p></div>
-      <div class="obj-item"><h3>«А если не понравится монтаж?»</h3><p>Два круга правок включены. Правите комментариями по таймкодам — вношу.</p></div>
-    </div>
+<section data-sec="ЧЕСТНО">
+  <div class="ghost">04</div>
+  <div class="pad sec-head rv">
+    <div class="sec-kicker">Честно</div>
+    <h2>Что обычно <em>спрашивают</em></h2>
+  </div>
+  <div class="obj rv">
+    <div class="obj-item"><h3><span>«</span>А потом смета вырастет?<span>»</span></h3><p>Нет. Цена фиксируется в переписке до съёмки. Если на площадке что-то пошло не по плану — это мой риск, не ваш.</p></div>
+    <div class="obj-item"><h3><span>«</span>Компактный комплект — а качество?<span>»</span></h3><p>Посмотрите примеры выше. Звук пишется на отдельные микрофоны, картинка — с двух камер. Для подкаста это важнее размера кофра.</p></div>
+    <div class="obj-item"><h3><span>«</span>А если не понравится монтаж?<span>»</span></h3><p>Два круга правок включены. Правите комментариями по таймкодам — вношу.</p></div>
   </div>
 </section>
 
-<!-- STREAM -->
-<section class="stream">
-  <div class="wrap stream-grid">
-    <div class="rv">
-      <div class="tc-label">Live</div>
-      <h2>Нужна прямая трансляция мероприятия?</h2>
-      <p>Конференция, презентация, корпоратив — приезжаю с оборудованием, настраиваю эфир на YouTube/VK/нужную платформу, веду трансляцию до конца. Резервный канал интернета — всегда с собой: эфир не зависнет на середине.</p>
-      <p><strong>От 30 000 ₽, смета фиксированная</strong> — как и со съёмкой.</p>
+<!-- LIVE -->
+<section class="live" data-sec="LIVE">
+  <div class="live-in rv">
+    <div>
+      <div class="sec-kicker">Live</div>
+      <h2>Нужна прямая трансляция?</h2>
+      <p>Конференция, презентация, корпоратив — приезжаю с оборудованием, настраиваю эфир на YouTube/VK/нужную платформу, веду до конца. Резервный канал интернета всегда с собой: эфир не зависнет на середине. <strong>От 30 000 ₽, смета фиксированная.</strong></p>
     </div>
-    <a class="btn magnetic rv" href="#cta">Обсудить трансляцию</a>
+    <a class="biglink" href="#cta">Обсудить трансляцию <span class="arr">→</span></a>
   </div>
 </section>
 
 <!-- FAQ -->
-<section>
-  <div class="wrap">
-    <div class="tc-label rv">FAQ</div>
-    <h2 class="rv">Вопросы</h2>
+<section data-sec="FAQ">
+  <div class="pad sec-head rv">
+    <div class="sec-kicker">FAQ</div>
+    <h2>Вопросы</h2>
+  </div>
+  <div class="pad faq rv">
     <details><summary>Где снимаем?</summary><p>У вас в офисе, в переговорке, дома, в лофте — где удобно вам и гостю. Нужны 15 м² и розетка.</p></details>
     <details><summary>Сколько занимает съёмка?</summary><p>Настройка ~40 минут, запись час-два. Планируйте 3 часа на площадке.</p></details>
     <details><summary>Когда будет готов выпуск?</summary><p>Обычно 5 рабочих дней после съёмки. Горит — обсудим.</p></details>
@@ -375,32 +432,44 @@
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final" id="cta">
-  <div class="vf2" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="tc-label rv" style="justify-content:center">Action</div>
-    <h2 class="rv">Расскажите, что хотите снять</h2>
-    <p class="rv">Десять минут в Telegram — и у вас дата съёмки и точная смета. Бесплатно и ни к чему не обязывает.</p>
-    <a class="btn magnetic rv" href="https://t.me/USERNAME">Обсудить мой выпуск<span class="mono-tag">@USERNAME</span></a>
-    <p class="alt rv">или позвоните: <a href="tel:+70000000000">+7 ··· ··· ·· ··</a></p>
+<!-- FINAL -->
+<section class="final" data-sec="ACTION" id="cta">
+  <div class="hero-kicker">Action · бесплатно и ни к чему не обязывает</div>
+  <div class="hline rv"><span>Расскажите,</span></div>
+  <div class="hline rv"><span class="hl-red">что снимаем.</span></div>
+  <div class="final-foot rv">
+    <a class="biglink" href="https://t.me/USERNAME">Написать в Telegram <span class="arr">→</span></a>
+    <p>Десять минут переписки — и у вас дата съёмки и точная смета. Или позвоните: <a href="tel:+70000000000" style="color:var(--text)">+7 ··· ··· ·· ··</a></p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <div>[ИМЯ ФАМИЛИЯ] — СЪЁМКА ПОДКАСТОВ И ОНЛАЙН-ТРАНСЛЯЦИИ · МОСКВА</div>
-    <div><a href="https://t.me/USERNAME">TELEGRAM</a> · <a href="tel:+70000000000">+7 ··· ··· ·· ··</a> · <a href="mailto:mail@example.com">ПОЧТА</a></div>
-  </div>
+  <div>[ИМЯ ФАМИЛИЯ] — СЪЁМКА ПОДКАСТОВ И ТРАНСЛЯЦИИ · МОСКВА</div>
+  <div><a href="https://t.me/USERNAME">TELEGRAM</a> · <a href="tel:+70000000000">+7 ··· ··· ·· ··</a> · <a href="mailto:mail@example.com">ПОЧТА</a></div>
 </footer>
 
-<div class="sticky-cta"><a class="btn" href="#cta">Обсудить мой выпуск</a></div>
+</main>
+
+<div class="sticky-cta"><a href="#cta">Обсудить мой выпуск</a></div>
 
 <script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* running timecode */
+  /* fit poster lines edge-to-edge */
+  const fitLines = () => {
+    document.querySelectorAll('.hline').forEach(l => {
+      const s = l.querySelector('span'); if (!s) return;
+      l.style.fontSize = '100px';
+      const pad = parseFloat(getComputedStyle(l).paddingLeft) + parseFloat(getComputedStyle(l).paddingRight);
+      const avail = l.clientWidth - pad;
+      if (s.offsetWidth > 0) l.style.fontSize = Math.min(180, 100 * avail / s.offsetWidth) + 'px';
+    });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLines);
+  fitLines(); addEventListener('resize', fitLines);
+
+  /* timecode in rail */
   const tc = document.getElementById('tc');
   if (tc && !reduced) {
     const t0 = performance.now();
@@ -413,50 +482,55 @@
     }, 40);
   }
 
-  /* audio waveform canvas */
+  /* rail section label */
+  const railSec = document.getElementById('railSec');
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && railSec) railSec.textContent = e.target.dataset.sec;
+  }), {rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('[data-sec]').forEach(s => secIO.observe(s));
+
+  /* waveform — reacts to mouse x */
   const cv = document.getElementById('wave');
   if (cv) {
     const ctx = cv.getContext('2d');
-    let w, h, bars;
-    const resize = () => {
-      w = cv.width = cv.offsetWidth * devicePixelRatio;
-      h = cv.height = cv.offsetHeight * devicePixelRatio;
-      bars = Math.floor(cv.offsetWidth / 7);
-    };
+    let w,h,bars,mx=.5;
+    const resize = () => { w=cv.width=cv.offsetWidth*devicePixelRatio; h=cv.height=cv.offsetHeight*devicePixelRatio; bars=Math.floor(cv.offsetWidth/6); };
     resize(); addEventListener('resize', resize);
-    let t = 0;
+    addEventListener('mousemove', e => mx = e.clientX/innerWidth);
+    let t=0;
     const draw = () => {
       ctx.clearRect(0,0,w,h);
-      const bw = w/bars;
-      for (let i=0;i<bars;i++){
-        const v = Math.abs(Math.sin(i*.32+t) * Math.sin(i*.11-t*.7) * Math.sin(i*.05+t*.3));
-        const bh = Math.max(2*devicePixelRatio, v*h*.82);
-        const x = i*bw;
-        ctx.fillStyle = `rgba(255,77,46,${.12+v*.5})`;
-        ctx.fillRect(x, h-bh, bw*.55, bh);
+      const bw=w/bars;
+      for(let i=0;i<bars;i++){
+        const d=Math.abs(i/bars-mx);
+        const boost=Math.max(0,1-d*4);
+        const v=Math.abs(Math.sin(i*.33+t)*Math.sin(i*.12-t*.7))*(.45+boost*.9);
+        const bh=Math.max(2*devicePixelRatio,Math.min(1,v)*h*.85);
+        ctx.fillStyle=`rgba(255,59,31,${.1+v*.5})`;
+        ctx.fillRect(i*bw,h-bh,bw*.5,bh);
       }
-      t += .035;
-      if (!reduced) requestAnimationFrame(draw);
+      t+=.04;
+      if(!reduced) requestAnimationFrame(draw);
     };
     draw();
   }
 
-  /* scroll reveal */
+  /* reveal */
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold:.18});
-  document.querySelectorAll('.rv,.step').forEach(el => io.observe(el));
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  /* magnetic buttons — desktop pointer only */
-  if (matchMedia('(pointer:fine)').matches && !reduced) {
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width/2) * .18;
-        const dy = (e.clientY - r.top - r.height/2) * .3;
-        btn.style.transform = `translate(${dx}px,${dy}px)`;
-      });
-      btn.addEventListener('mouseleave', () => btn.style.transform = '');
+  /* custom cursor */
+  const cur = document.querySelector('.cur');
+  if (cur && matchMedia('(pointer:fine)').matches && !reduced) {
+    let x=0,y=0,cx=0,cy=0;
+    addEventListener('mousemove', e => {x=e.clientX;y=e.clientY});
+    const loop = () => { cx+=(x-cx)*.22; cy+=(y-cy)*.22; cur.style.transform=`translate(${cx-22}px,${cy-22}px)`; requestAnimationFrame(loop); };
+    loop();
+    document.querySelectorAll('a,summary').forEach(el => {
+      el.addEventListener('mouseenter',()=>cur.classList.add('on'));
+      el.addEventListener('mouseleave',()=>cur.classList.remove('on'));
     });
   }
 })();
